@@ -19,7 +19,7 @@ export default function Dashboard() {
   const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0)
   const totalCost = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0)
 
-  const todaysSales = 54256 // This would come from actual sales data
+  const todaysSales = 10001 // This would come from actual sales data
 
   const handleProceedToPay = () => {
     if (cartItems.length === 0) return

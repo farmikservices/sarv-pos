@@ -154,7 +154,7 @@ export default function Kitchen() {
       notes: wasteForm.notes,
     }
 
-    setWasteRecords((prev) => [wasteRecord, ...prev])
+    setWasteRecords((wasteRecords) => [wasteRecord, ...wasteRecords])
     updateRawMaterialStock(wasteForm.materialId, -quantity, "waste", wasteForm.reason)
     setShowWasteEntry(false)
     resetWasteForm()

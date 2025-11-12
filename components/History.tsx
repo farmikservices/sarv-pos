@@ -79,7 +79,7 @@ export default function History() {
 
   const printReceipt = (sale: Sale) => {
     const billContent = `
-      SARV POS - RECEIPT
+      YAARI CIRCLE - RECEIPT
       ==================
       Date: ${(sale.timestamp instanceof Date ? sale.timestamp : new Date(sale.timestamp)).toLocaleDateString()}
       Time: ${(sale.timestamp instanceof Date ? sale.timestamp : new Date(sale.timestamp)).toLocaleTimeString()}
@@ -99,6 +99,8 @@ export default function History() {
       Payment Method: ${sale.paymentMethod.toUpperCase()}
       Amount Paid: ₹${sale.amountPaid}
       ${sale.change > 0 ? `Change: ₹${sale.change}` : ""}
+      < image src="public/placeholder-logo.png" alt="YAARI CIRCLE" />
+      
       
       Thank you for your visit!
       ==================

@@ -2,6 +2,7 @@
 
 import type React from "react"
 import { createContext, useContext } from "react"
+import type { Dispatch, SetStateAction } from "react"
 import { useLocalStorage } from "../hooks/useLocalStorage"
 import type {
   Product,
@@ -36,7 +37,7 @@ interface POSContextType {
   updateProductStock: (productId: string, quantity: number) => void
   // ... existing properties
   rawMaterials: RawMaterial[]
-  setRawMaterials: (materials: RawMaterial[]) => void
+  setRawMaterials: Dispatch<SetStateAction<RawMaterial[]>>
   recipes: Recipe[]
   setRecipes: (recipes: Recipe[]) => void
   suppliers: Supplier[]
@@ -46,7 +47,7 @@ interface POSContextType {
   stockMovements: StockMovement[]
   setStockMovements: (movements: StockMovement[]) => void
   wasteRecords: WasteRecord[]
-  setWasteRecords: (records: WasteRecord[]) => void
+  setWasteRecords: Dispatch<SetStateAction<WasteRecord[]>>
   addStockMovement: (movement: StockMovement) => void
   updateRawMaterialStock: (materialId: string, quantity: number, type: string, reason: string) => void
 }

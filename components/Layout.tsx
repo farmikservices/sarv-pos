@@ -3,8 +3,9 @@
 import type React from "react"
 
 import { usePOS } from "../context/POSContext"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { useAuth } from "../context/AuthContext"
 import { Grid3X3, Package, Star, Clock, FileText, Truck } from "lucide-react"
+import ProfileDropdown from "./ProfileDropdown"
 
 interface LayoutProps {
   children: React.ReactNode
@@ -12,6 +13,7 @@ interface LayoutProps {
 
 export default function Layout({ children }: LayoutProps) {
   const { currentPage, setCurrentPage } = usePOS()
+  const { isAuthenticated } = useAuth()
 
   const menuItems = [
     { id: "dashboard", label: "Dashboard", icon: Grid3X3 },
@@ -26,13 +28,9 @@ export default function Layout({ children }: LayoutProps) {
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
       <header className="bg-gradient-to-r from-blue-400 to-purple-400 px-6 py-4 flex justify-between items-center">
-        <h1 className="text-2xl font-bold text-black">SARV POS</h1>
+        <h1 className="text-2xl font-bold text-black">YAARI CIRCLE</h1>
         <div className="flex items-center gap-3">
-          <Avatar className="w-10 h-10">
-            <AvatarImage src="/placeholder.svg?height=40&width=40" />
-            <AvatarFallback>AD</AvatarFallback>
-          </Avatar>
-          <span className="text-black font-semibold">Admin</span>
+          <ProfileDropdown />
         </div>
       </header>
 

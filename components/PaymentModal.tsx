@@ -69,7 +69,7 @@ export default function PaymentModal({
     if (!currentSale) return
 
     const billContent = `
-      SARV POS - RECEIPT
+      YAARI CIRCLE - RECEIPT
       ==================
       Date: ${currentSale.timestamp.toLocaleDateString()}
       Time: ${currentSale.timestamp.toLocaleTimeString()}

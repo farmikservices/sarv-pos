@@ -144,3 +144,19 @@ export interface WasteRecord {
   timestamp: Date
   notes?: string
 }
+
+export interface User {
+  id: string
+  username: string
+  name: string
+  role: "admin" | "staff"
+  email?: string
+  avatar?: string
+  lastLogin?: Date
+}
+
+export interface AuthState {
+  user: User | null
+  isAuthenticated: boolean
+  isLoading: boolean
+}
