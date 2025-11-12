@@ -13,6 +13,7 @@ interface CartItem {
   quantity: number
 }
 
+
 interface Product {
   id: string
   name: string
